@@ -1,0 +1,87 @@
+✅ 1. Employees Assigned to More Than One Project
+
+SELECT e.Name AS Employee_Name,
+       COUNT(ep.Project_Num_P) AS Total_Projects
+FROM Employee e
+JOIN Employee_Project ep ON e.Num_E = ep.Employee_Num_E
+GROUP BY e.Name
+HAVING COUNT(ep.Project_Num_P) > 1;
+
+__________________________________________________________________________________________________
+
+✅ 2. Projects Managed by Each Department
+
+SELECT d.Label AS Department,
+       d.Manager_Name,
+       p.Title AS Project_Title
+FROM Department d
+JOIN Project p ON d.Num_S = p.Department_Num_S
+ORDER BY d.Label, p.Title;
+
+__________________________________________________________________________________________________
+
+✅ 3. Employees Working on "Website Redesign" + Their Roles
+
+SELECT e.Name AS Employee_Name,
+       ep.Role
+FROM Employee e
+JOIN Employee_Project ep ON e.Num_E = ep.Employee_Num_E
+JOIN Project p ON ep.Project_Num_P = p.Num_P
+WHERE p.Title = 'Website Redesign';
+
+__________________________________________________________________________________________________
+
+✅ 4. Department with the Highest Number of Employees
+
+SELECT d.Label AS Department,
+       d.Manager_Name,
+       COUNT(e.Num_E) AS Total_Employees
+FROM Department d
+JOIN Employee e ON d.Num_S = e.Department_Num_S
+GROUP BY d.Label, d.Manager_Name
+ORDER BY Total_Employees DESC
+LIMIT 1;
+
+__________________________________________________________________________________________________
+
+✅ 5. Employees with Salary > 60,000 + Department Name
+
+SELECT e.Name AS Employee_Name,
+       e.Position,
+       d.Label AS Department
+FROM Employee e
+JOIN Department d ON e.Department_Num_S = d.Num_S
+WHERE e.Salary > 60000;
+
+__________________________________________________________________________________________________
+
+✅ 6. Number of Employees Assigned to Each Project
+
+SELECT p.Title AS Project_Title,
+       COUNT(ep.Employee_Num_E) AS Total_Employees
+FROM Project p
+LEFT JOIN Employee_Project ep ON p.Num_P = ep.Project_Num_P
+GROUP BY p.Title;
+
+__________________________________________________________________________________________________
+
+✅ 7. Summary of Roles Across Projects
+
+SELECT e.Name AS Employee_Name,
+       p.Title AS Project_Title,
+       ep.Role
+FROM Employee e
+JOIN Employee_Project ep ON e.Num_E = ep.Employee_Num_E
+JOIN Project p ON ep.Project_Num_P = p.Num_P
+ORDER BY e.Name, p.Title;
+
+__________________________________________________________________________________________________
+
+✅ 8. Total Salary Expenditure per Department
+
+SELECT d.Label AS Department,
+       d.Manager_Name,
+       SUM(e.Salary) AS Total_Salary_Expenditure
+FROM Department d
+JOIN Employee e ON d.Num_S = e.Department_Num_S
+GROUP BY d.Label, d.Manager_Name;
